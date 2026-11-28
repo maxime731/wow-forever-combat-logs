@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport Combat Log #{{ report[0] }}</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: #eee; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #ffd700; }
+        h2 { color: #4da6ff; border-bottom: 1px solid #444; padding-bottom: 5px; }
+        .stats { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+        .stat-box { background: #2a2a2a; padding: 15px; border-radius: 8px; min-width: 180px; text-align: center; }
+        .stat-box strong { display: block; font-size: 1.4em; color: #ffd700; }
+        table { width: 100%; border-collapse: collapse; background: #2a2a2a; border-radius: 8px; overflow: hidden; margin-bottom: 30px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #444; }
+        th { background: #333; color: #ffd700; }
+        tr:hover { background: #3a3a3a; }
+        .rank { color: #888; width: 40px; }
+        a { color: #4da6ff; }
+        .back { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back"><a href="/">← Retour à la liste</a></div>
+        <h1>Rapport #{{ report[0] }}</h1>
+        <p><strong>Fichier :</strong> {{ report[1] }}</p>
+        <p><strong>Uploadé le :</strong> {{ report[2] }}</p>
+        <p><strong>Durée du log :</strong> {{ stats.duration }}</p>
+        {% if stats.zones %}
+        <p><strong>Zones :</strong> {{ stats.zones|join(', ') }}</p>
+        {% endif %}
+
+        <div class="stats">
+            <div class="stat-box"><strong>{{ "{:,}".format(stats.total_damage) }}</strong> Dégâts totaux</div>
+            <div class="stat-box"><strong>{{ "{:,}".format(stats.total_healing) }}</strong> Soins totaux</div>
+            <div class="stat-box"><strong>{{ stats.deaths|length }}</strong> Morts</div>
+            <div class="stat-box"><strong>{{ stats.players|length }}</strong> Joueurs détectés</div>
+        </div>
+
+        {% if stats.encounters %}
+        <h2>Encounters détectés</h2>
+        <ul>
+        {% for enc in stats.encounters %}
+            <li>{{ enc.name }} {% if enc.get('success') == '1' %}✅ Kill{% else %}❌ Wipe{% endif %}</li>
+        {% endfor %}
+        </ul>
+        {% endif %}
+
+        <h2>Dégâts faits (Top)</h2>
+        {% if stats.damage_done %}
+        <table>
+            <tr><th class="rank">#</th><th>Joueur</th><th>Dégâts</th><th>% du total</th></tr>
+            {% for p in stats.damage_done %}
+            <tr>
+                <td class="rank">{{ loop.index }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ "{:,}".format(p.damage) }}</td>
+                <td>{{ "%.1f"|format((p.damage / stats.total_damage * 100) if stats.total_damage else 0) }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Aucun dégât détecté.</p>
+        {% endif %}
+
+        <h2>Soins faits (Top)</h2>
+        {% if stats.healing_done %}
+        <table>
+            <tr><th class="rank">#</th><th>Joueur</th><th>Soins</th><th>% du total</th></tr>
+            {% for p in stats.healing_done %}
+            <tr>
+                <td class="rank">{{ loop.index }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ "{:,}".format(p.healing) }}</td>
+                <td>{{ "%.1f"|format((p.healing / stats.total_healing * 100) if stats.total_healing else 0) }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Aucun soin détecté.</p>
+        {% endif %}
+
+        {% if stats.deaths %}
+        <h2>Morts</h2>
+        <p>{{ stats.deaths|join(', ') }}</p>
+        {% endif %}
+
+        <p><a href="/uploads/{{ report[1] }}">Télécharger le fichier original</a></p>
+    </div>
+</body>
+</html>
