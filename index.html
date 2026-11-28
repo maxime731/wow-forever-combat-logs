@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>WoW Combat Logs Forever</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: #eee; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #ffd700; text-align: center; }
+        .upload-box { background: #2a2a2a; padding: 30px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        input[type=file] { margin: 10px; }
+        button { background: #c41e3a; color: white; border: none; padding: 12px 30px; font-size: 16px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #a01830; }
+        table { width: 100%; border-collapse: collapse; background: #2a2a2a; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #444; }
+        th { background: #333; color: #ffd700; }
+        tr:hover { background: #3a3a3a; }
+        a { color: #4da6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .hidden { display: none; }
+        #report-view { margin-top: 20px; }
+        .stats { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+        .stat-box { background: #2a2a2a; padding: 15px; border-radius: 8px; min-width: 180px; text-align: center; }
+        .stat-box strong { display: block; font-size: 1.4em; color: #ffd700; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ WoW Combat Logs Forever</h1>
+        <p style="text-align:center; color:#aaa;">Upload tes combat logs WoW Forever. Tout est stocké localement dans ton navigateur.</p>
+
+        <div class="upload-box" id="upload-section">
+            <h2>Uploader un Combat Log</h2>
+            <input type="file" id="logfile" accept=".txt">
+            <br><br>
+            <button onclick="handleUpload()">Analyser & Sauvegarder</button>
+            <p style="font-size:0.9em; color:#888;">Fichier : WoWCombatLog.txt (Active Advanced Combat Logging en jeu)</p>
+        </div>
+
+        <div id="list-section">
+            <h2>Rapports sauvegardés</h2>
+            <div id="reports-list"></div>
+        </div>
+
+        <div id="report-view" class="hidden">
+            <button onclick="showList()">← Retour à la liste</button>
+            <div id="report-content"></div>
+        </div>
+    </div>
+
+    <script src="parser.js"></script>
+</body>
+</html>
